@@ -3,10 +3,10 @@ services:
     image: mysql:8.0
     container_name: agriconnect-mysql
     environment:
-      MYSQL_DATABASE: agriconnect
-      MYSQL_USER: agriconnect_app
-      MYSQL_PASSWORD: agriconnect_dev_change_me
-      MYSQL_ROOT_PASSWORD: agriconnect_root_change_me
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-agriconnect}
+      MYSQL_USER: ${MYSQL_USER:-agriconnect_app}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
     ports:
       - "3314:3306"
     healthcheck:
@@ -24,12 +24,10 @@ services:
         condition: service_healthy
     environment:
       SPRING_PROFILES_ACTIVE: mysql
-      MYSQL_HOST: mysql
-      MYSQL_PORT: 3306
-      MYSQL_DATABASE: agriconnect
-      MYSQL_USER: agriconnect_app
-      MYSQL_PASSWORD: agriconnect_dev_change_me
-      JWT_SECRET: change-this-dev-only-key-for-docker-compose-min-32-bytes
+      SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET}
     ports:
       - "8104:8104"
 
