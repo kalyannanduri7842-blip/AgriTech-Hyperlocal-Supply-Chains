@@ -1,0 +1,26 @@
+{
+  "info": {
+    "name": "AGRICONNECT Enterprise AgriTech API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8104/api/v1" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    { "name": "1. Health Check", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+    {
+      "name": "2. Auth Login (Customer)",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"email\":\"customer@agriconnect.demo\",\"password\":\"AgriConnect@1234\"}" }
+      }
+    },
+    { "name": "3. Hyperlocal Nearby Produce", "request": { "method": "GET", "url": "{{baseUrl}}/marketplace/nearby?lat=18.52&lng=73.85" } },
+    { "name": "4. Scan QR Traceability Token", "request": { "method": "GET", "url": "{{baseUrl}}/traceability/scan/QR-AGRI-TOMATO-001" } },
+    { "name": "5. Market Prices (AGMARKNET Sample)", "request": { "method": "GET", "url": "{{baseUrl}}/market-prices" } },
+    { "name": "6. Platform Analytics", "request": { "method": "GET", "url": "{{baseUrl}}/analytics/dashboard", "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }] } }
+  ]
+}

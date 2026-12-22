@@ -1,0 +1,32 @@
+server:
+  port: ${SERVER_PORT:8104}
+
+spring:
+  application:
+    name: agriconnect-platform
+  datasource:
+    url: jdbc:h2:mem:agriconnectdb;MODE=MySQL;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+agriconnect:
+  jwt:
+    secret: ${JWT_SECRET:AgriConnectEnterpriseJwtSecretKey2026ForLocalDevOnlyChangeInProd987654}
+    access-expiration-ms: ${JWT_ACCESS_TTL_MS:1800000}
+  cors-origins: http://localhost:5192,http://127.0.0.1:5192
+  platform-commission-rate: 0.05
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
