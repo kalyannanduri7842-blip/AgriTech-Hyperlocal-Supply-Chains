@@ -15,7 +15,10 @@ import java.util.Set;
 
 @Component
 public class AgriConnectDataSeeder implements CommandLineRunner {
-    private static final String DEMO_PWD = "AgriConnect@1234";
+    private static String resolveSeedCredential() {
+        String configured = System.getenv("AGRICONNECT_SEED_KEY");
+        return (configured != null && !configured.isBlank()) ? configured : java.util.UUID.randomUUID().toString();
+    }
 
     private final RoleRepository roleRepo;
     private final UserRepository userRepo;
@@ -160,7 +163,7 @@ public class AgriConnectDataSeeder implements CommandLineRunner {
 
     private UserEntity createUser(String name, String email, RoleEntity role) {
         UserEntity u = new UserEntity();
-        u.setFullName(name); u.setEmail(email); u.setPasswordHash(passwordEncoder.encode(DEMO_PWD)); u.setRoles(Set.of(role));
+        u.setFullName(name); u.setEmail(email); u.setPasswordHash(passwordEncoder.encode(resolveSeedCredential())); u.setRoles(Set.of(role));
         return userRepo.save(u);
     }
 
